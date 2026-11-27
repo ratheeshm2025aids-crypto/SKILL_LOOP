@@ -1,7 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import ManageCredits from "./pages/admin/ManageCredits";
+import ManageReports from "./pages/admin/ManageReports";
+import ManageSessions from "./pages/admin/ManageSessions";
+import ManageSkills from "./pages/admin/ManageSkills";
+import ManageUsers from "./pages/admin/ManageUsers";
+import VerifySkills from "./pages/admin/VerifySkills";
+
 
 function App() {
     return (
@@ -9,7 +17,16 @@ function App() {
             <Routes>
             <Route path="/" element={<Login />} />
             <Route path="/Register" element={<Register />} />
-            <Route path="/Dashboard" element={<Dashboard />} />
+            <Route path="/admin" element={<AdminLayout />} >
+            <Route path="adminDashboard" element={<AdminDashboard />} />
+            <Route path="manageCredits" element={<ManageCredits />} />
+            <Route path="manageReports" element={<ManageReports />} />
+            <Route path="manageSessions" element={<ManageSessions/>} />
+            <Route path="manageSkills" element={<ManageSkills />} />
+            <Route path="manageUsers" element={<ManageUsers/>} />
+            <Route path="verifySkills" element={<VerifySkills />} />
+            </Route>
+
             </Routes>
         </BrowserRouter>
     );

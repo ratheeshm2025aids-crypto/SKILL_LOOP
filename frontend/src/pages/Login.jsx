@@ -1,19 +1,37 @@
 import { useState } from 'react';
 import { loginschema } from '../components/formschema/loginschema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 
 function Login() {
-       const navigate= useNavigate();
-       const { register, handleSubmit, formState: { errors } } = useForm({
-    resolver: zodResolver(loginschema)
-});
+      const location=useLocation();
+      const [logindata,setlogindata]=useState({
+        email:"",
+        password:""
+      })
+      function handleChange(e){
+        setlogindata({...logindata,[e.target.name]:e.target.value})
+      }
 
-       function onSubmit2(data){
-        console.log(data)
-        alert("Login success")
-        navigate("/Dashboard")
+      const navigate= useNavigate();
+     /*const { register, handleSubmit, formState: { errors } } = useForm({
+    resolver: zodResolver(loginschema)
+});*/
+
+       function onSubmit(ev) {
+        ev.preventDefault();
+       
+    const registerdata=location.state;
+     if(logindata.email===registerdata.email && logindata.password===registerdata.password)
+       {
+        console.log("If success");
+        navigate("/admin/adminDashboard");
+       }else{
+        console.log("Invalid username or password");
+       }
+       console.log("Login Data",logindata)
+       console.log("Register Data",registerdata)
        }
   //const [email, setEmail] = useState('');
   //const [password, setPassword] = useState('');
@@ -25,13 +43,13 @@ function Login() {
         <h1 className="text-3xl font-bold text-center mb-2">SkillLoop</h1>
         <h2 className="text-xl text-center mb-6">Sign In</h2>
 
-        <form onSubmit={handleSubmit(onSubmit2)}>
+        <form onSubmit={onSubmit}>
           <label className="block mb-2">Email Address</label>
-          <input type="email" placeholder="Enter your email" {...register("email")} className="w-full border p-2 rounded mb-4" />
-          <p>{errors.email?.message}</p>
+          <input type="email" placeholder="Enter your email" name="email" value={logindata.email} onChange={handleChange}  className="w-full border p-2 rounded mb-4" />
+         
           <label className="block mb-2">Password</label>
-          <input type="password" placeholder="Enter your password" {...register("password")} className="w-full border p-2 rounded mb-4" />
-          <p>{errors.password?.message}</p>
+          <input type="password" placeholder="Enter your password" name="password"  value={logindata.password} onChange={handleChange}  className="w-full border p-2 rounded mb-4" />
+         
           <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded mt-2">Sign In</button>
 
           <p className="text-center mt-5">Don't have an account? Register</p>
