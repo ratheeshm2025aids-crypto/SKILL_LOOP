@@ -1,5 +1,5 @@
 import z from "zod"
 export const loginschema=z.object({
-email:z.string().email("Must be valid emai"),
-password:z.string().min(8,"Minimum passwprd must be of 8 characters")
+    email:z.string().email("Email must be valid"),
+    password:z.string().min(8,"Password must be min of 8 characters")
 })

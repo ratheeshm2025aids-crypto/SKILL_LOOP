@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { loginschema } from '../components/formschema/loginschema';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+
 
 function Login() {
       const location=useLocation();
@@ -15,12 +13,10 @@ function Login() {
       }
 
       const navigate= useNavigate();
-     /*const { register, handleSubmit, formState: { errors } } = useForm({
-    resolver: zodResolver(loginschema)
-});*/
-
-       function onSubmit(ev) {
-        ev.preventDefault();
+    
+      //function onSubmit(ev) {
+      const handleSubmit=(e)=>{ 
+      e.preventDefault();
        
     const registerdata=location.state;
      if(logindata.email===registerdata.email && logindata.password===registerdata.password)
@@ -35,6 +31,7 @@ function Login() {
        }
   //const [email, setEmail] = useState('');
   //const [password, setPassword] = useState('');
+  
 
   return (
     <div className="min-h-screen flex justify-center items-center">
@@ -43,7 +40,7 @@ function Login() {
         <h1 className="text-3xl font-bold text-center mb-2">SkillLoop</h1>
         <h2 className="text-xl text-center mb-6">Sign In</h2>
 
-        <form onSubmit={onSubmit}>
+        <form onSubmit={handleSubmit}>
           <label className="block mb-2">Email Address</label>
           <input type="email" placeholder="Enter your email" name="email" value={logindata.email} onChange={handleChange}  className="w-full border p-2 rounded mb-4" />
          
