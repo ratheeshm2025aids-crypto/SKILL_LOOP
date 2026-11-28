@@ -21,10 +21,10 @@ function Login() {
     const registerdata=location.state;
      if(logindata.email===registerdata.email && logindata.password===registerdata.password)
        {
-        console.log("If success");
+        console.log("If success.");
         navigate("/admin/adminDashboard");
        }else{
-        console.log("Invalid username or password");
+        console.log("Invalid username or password.");
        }
        console.log("Login Data",logindata)
        console.log("Register Data",registerdata)
