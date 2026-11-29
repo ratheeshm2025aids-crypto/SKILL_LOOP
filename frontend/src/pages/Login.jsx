@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import {Link, useLocation, useNavigate } from 'react-router-dom';
 
 
 function Login() {
@@ -21,8 +21,16 @@ function Login() {
     const registerdata=location.state;
      if(logindata.email===registerdata.email && logindata.password===registerdata.password)
        {
-        console.log("If success.");
-        navigate("/admin/adminDashboard");
+        console.log("Login successful.");
+       // navigate("/admin/adminDashboard");
+       if(registerdata.role="Teacher"){
+        navigate("/teacher/teacherDashboard")
+       }else if(registerdata.role="Learner"){
+        navigate("/learner/learnerDashboard")
+       }else if(registerdata.role="Both"){
+        navigate("/teacher/teacherDashboard")
+       }
+
        }else{
         console.log("Invalid username or password.");
        }
@@ -49,9 +57,13 @@ function Login() {
          
           <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded mt-2">Sign In</button>
 
-          <p className="text-center mt-5">Don't have an account? Register</p>
+          <p className="text-center mt-5">Don't have an account? 
+          <Link to="/Register" className="text-blue-500 cursor-pointer">Register </Link></p>
         </form>
-
+       <div className="text-center mt-5 border-t tp-4">
+        <p className="mb-2">Are you an admin?</p>
+        <button onClick={()=>navigate("/adminLogin")} className="text-blue-500 cursor-pointer">Admin Login</button>
+       </div>
       </div>
     </div>
   )

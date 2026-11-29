@@ -1,4 +1,10 @@
+import API from "../../components/api";
 function AdminDashboard() {
+  const checkendpoint=async()=>{
+    console.log("Button clicked")
+    const response=await API.get("/api/get")
+     console.log(response.data)
+  }
   return (
     <div>
       <h1>Admin Dashboard</h1>
@@ -12,8 +18,12 @@ function AdminDashboard() {
       <button>Manage Skills</button>
       <h2>Reports</h2>
       <button>View Reports</button>
+      <button type="button" onClick={checkendpoint}>
+                Test Backend
+            </button>
     </div>
   )
 }
+
 
 export default AdminDashboard

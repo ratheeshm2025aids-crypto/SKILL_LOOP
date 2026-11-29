@@ -9,6 +9,7 @@ import ManageSessions from "./pages/admin/ManageSessions";
 import ManageSkills from "./pages/admin/ManageSkills";
 import ManageUsers from "./pages/admin/ManageUsers";
 import VerifySkills from "./pages/admin/VerifySkills";
+import AdminLogin from "./pages/admin/adminLogin";
 
 
 function App() {
@@ -25,7 +26,9 @@ function App() {
             <Route path="manageSkills" element={<ManageSkills />} />
             <Route path="manageUsers" element={<ManageUsers/>} />
             <Route path="verifySkills" element={<VerifySkills />} />
+            
             </Route>
+            <Route path="adminLogin" element={<AdminLogin />} />
 
             </Routes>
         </BrowserRouter>

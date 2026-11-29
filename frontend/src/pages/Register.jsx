@@ -40,6 +40,18 @@ function Register() {
         <input type="number" required placeholder="Enter your age" {...register("age")} className="w-full border p-2 rounded mb-2"/>
          <p className="text-red-500">{errors.age?.message}</p>
 
+         <label>Select Role</label>
+         <select className="w-full border p-2 rounded mb-2" required {...register("role")}
+            defaultValue="">
+
+                <option value="">Select your role</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Learer">Learner</option>
+                <option value="Both">Both-Teacher & Learner</option>
+                
+         </select>
+         <p className="text-red-100">{errors.role?.message} </p>
+
          <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded mt-4">Register</button>
 
         <p className="text-center mt-4">
