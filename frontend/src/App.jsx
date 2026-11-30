@@ -10,6 +10,8 @@ import ManageSkills from "./pages/admin/ManageSkills";
 import ManageUsers from "./pages/admin/ManageUsers";
 import VerifySkills from "./pages/admin/VerifySkills";
 import AdminLogin from "./pages/admin/adminLogin";
+import TeacherDashboard from "./pages/teacher/teacherDashboard";
+import LearnerDashboard from "./pages/learner/learnerDashboard";
 
 
 function App() {
@@ -29,6 +31,8 @@ function App() {
             
             </Route>
             <Route path="adminLogin" element={<AdminLogin />} />
+            <Route path="/teacher/teacherDashboard" element={<TeacherDashboard />} />
+            <Route path="/learner/learnerDashboard" element={<LearnerDashboard/>} />
 
             </Routes>
         </BrowserRouter>

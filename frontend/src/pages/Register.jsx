@@ -11,6 +11,7 @@ function Register() {
 
     function onSubmit(data) {
         console.log(data);
+        console.log("RegistereD Role",data.role)
         alert("SkillLoop Registration Successful");
         navigate("/",{state:data});
     }
@@ -46,7 +47,7 @@ function Register() {
 
                 <option value="">Select your role</option>
                 <option value="Teacher">Teacher</option>
-                <option value="Learer">Learner</option>
+                <option value="Learner">Learner</option>
                 <option value="Both">Both-Teacher & Learner</option>
                 
          </select>

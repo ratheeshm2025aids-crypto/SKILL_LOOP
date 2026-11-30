@@ -19,15 +19,16 @@ function Login() {
       e.preventDefault();
        
     const registerdata=location.state;
+    console.log("Login received",registerdata?.role)
      if(logindata.email===registerdata.email && logindata.password===registerdata.password)
        {
         console.log("Login successful.");
        // navigate("/admin/adminDashboard");
-       if(registerdata.role="Teacher"){
+       if(registerdata.role==="Teacher"){
         navigate("/teacher/teacherDashboard")
-       }else if(registerdata.role="Learner"){
+       }else if(registerdata.role==="Learner"){
         navigate("/learner/learnerDashboard")
-       }else if(registerdata.role="Both"){
+       }else if(registerdata.role==="Both"){
         navigate("/teacher/teacherDashboard")
        }
 
