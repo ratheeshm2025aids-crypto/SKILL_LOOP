@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { registerschema } from "../components/formschema/registerschema.js";
 import { zodResolver } from "@hookform/resolvers/zod";
+import API from "../components/api.js";
 
 function Register() {
     const navigate = useNavigate();
@@ -9,12 +10,25 @@ function Register() {
         resolver: zodResolver(registerschema)
     });
 
-    function onSubmit(data) {
+   /* function onSubmit(data) {
         console.log(data);
         console.log("RegistereD Role",data.role)
         alert("SkillLoop Registration Successful");
         navigate("/",{state:data});
+    }*/
+   const onSubmit=async(data)=>{
+    console.log(data)
+    try{
+        const response=await API.post("/api/users/register",data)
+        if(response.data.success===true){
+            alert("Register success")
+            navigate("/",{state:data})
+        }
+    }catch(error){
+        console.log(error)
     }
+
+   }
 
     return (
         <div className="min-h-screen flex justify-center items-center">
