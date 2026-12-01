@@ -22,7 +22,15 @@ function Login() {
         const response= await API.post("/api/users/login",logindata)
         if(response.data.success===true){
           alert("Login success")
-            navigate("/dashboard",{state:response.data.user})
+           // navigate("/dashboard",{state:response.data.user})
+           const user=response.data.user;
+           if(user.role==="Teacher"){
+        navigate("/teacher/teacherDashboard",{state:user})
+       }else if(user.role==="Learner"){
+        navigate("/learner/learnerDashboard",{state:user})
+       }else if(user.role==="Both"){
+        navigate("/teacher/teacherDashboard",{state:user})
+       }
           
         }
        }catch(error){
