@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {Link, useLocation, useNavigate } from 'react-router-dom';
+import API from '../components/api';
 
 
 function Login() {
@@ -15,10 +16,19 @@ function Login() {
       const navigate= useNavigate();
     
       //function onSubmit(ev) {
-      const handleSubmit=(e)=>{ 
+      const handleSubmit=async(e)=>{ 
       e.preventDefault();
-       
-    const registerdata=location.state;
+       try{
+        const response= await API.post("/api/users/login",logindata)
+        if(response.data.success===true){
+          alert("Login success")
+            navigate("/dashboard",{state:response.data.user})
+          
+        }
+       }catch(error){
+        console.log(error.response.data)
+       }
+   /* const registerdata=location.state;
     console.log("Login received",registerdata?.role)
      if(logindata.email===registerdata.email && logindata.password===registerdata.password)
        {
@@ -36,7 +46,7 @@ function Login() {
         console.log("Invalid username or password.");
        }
        console.log("Login Data",logindata)
-       console.log("Register Data",registerdata)
+       console.log("Register Data",registerdata)*/
        }
   //const [email, setEmail] = useState('');
   //const [password, setPassword] = useState('');
