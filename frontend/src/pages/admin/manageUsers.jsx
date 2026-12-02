@@ -9,7 +9,12 @@ function ManageUsers() {
      useEffect(()=>{
       const getusers=async()=>{
       try{
-        const response=await API.get("/api/users/getusers")
+        const token=localStorage.getItem("token")
+        const response=await API.get("/api/users/getusers",{
+    headers: {
+        Authorization: `Bearer ${token}`
+    }})
+    console.log(token)
         if(response.data.success===true){
           setuserdata(response.data.data)
         }

@@ -1,5 +1,8 @@
 const User=require("../models/user")
 const bcrypt=require("bcrypt")
+const jwt=require("jsonwebtoken")
+const dotenv=require("dotenv")
+dotenv.config()
 const registerUser=async(req,res)=>{
     try{
         const{name,email,password,age,role}=req.body
@@ -44,20 +47,29 @@ const loginUser=async(req,res)=>{
     try{
         const{email,password}=req.body
         const user=await User.findOne({email})
-        const validpassword=await bcrypt.compare(password,user.password)
+        
         
         if(!user){
             return res.status(400).json({
                 success:false,
                 message:"no user found"
             })
+            
         }
+        const validpassword=await bcrypt.compare(password,user.password)
         if(!validpassword){
             return res.status(400).json({
                 success:false,
                 message:"password is wrong"
             })
         }
+
+        const token=jwt.sign({
+            id:user._id,
+            role:"user"
+        },process.env.JWT_SCERETS,{
+            expiresIn:"1d"
+        })
         res.status(200).json({
             success:true,
             message:"Login success",
@@ -66,7 +78,8 @@ const loginUser=async(req,res)=>{
                 name:user.name,
                 email:user.email,
                 age:user.age,
-                role:user.role
+                role:user.role,
+                token:token
             }
         })
     }catch(error){
