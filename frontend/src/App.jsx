@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AdminLayout from "./pages/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminDashboard from "./pages/admin/adminDashboard";
 import ManageCredits from "./pages/admin/ManageCredits";
 import ManageReports from "./pages/admin/ManageReports";
 import ManageSessions from "./pages/admin/ManageSessions";
