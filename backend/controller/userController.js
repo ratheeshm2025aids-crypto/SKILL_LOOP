@@ -7,13 +7,14 @@ const registerUser=async(req,res)=>{
     try{
         const{name,email,password,age,role}=req.body
         const existinguser=await User.findOne({email})
-        const hashedpassword=await bcrypt.hash(password,14)
+        
         if(existinguser){
             return res.status(409).json({
                 success:false,
                 message:"Email already exists"
             })
         }
+        const hashedpassword=await bcrypt.hash(password,14)
         const data =new User({
             name,email,password:hashedpassword,age,role
         })
@@ -24,7 +25,7 @@ const registerUser=async(req,res)=>{
             data:data
         })
     }catch(error){
-        if(error.name==="validationError"){
+        if(error.name==="ValidationError"){
             return res.status(400).json({
                 success:false,
                 message:error.message
@@ -63,29 +64,29 @@ const loginUser=async(req,res)=>{
                 message:"password is wrong"
             })
         }
-
+       console.log("JWT_SECRET in controller:", !!process.env.JWT_SECRET);
         const token=jwt.sign({
             id:user._id,
-            role:"user"
-        },process.env.JWT_SCERETS,{
+            role:user.role
+        },process.env.JWT_SECRET,{
             expiresIn:"1d"
         })
         res.status(200).json({
             success:true,
             message:"Login success",
+            token:token,
             user:{
                 id:user._id,
                 name:user.name,
                 email:user.email,
                 age:user.age,
-                role:user.role,
-                token:token
+                role:user.role
             }
         })
     }catch(error){
         res.status(500).json({
             success:false,
-            message:error
+            message:error.message
         })
     }
 }

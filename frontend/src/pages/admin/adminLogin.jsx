@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API from "../../components/api";
 
 function AdminLogin() {
     const navigate=useNavigate();
@@ -12,15 +13,25 @@ function AdminLogin() {
             ...adminData,[e.target.name]:e.target.value
         })
     }
-    function handleSubmit(e){
+    const handleSubmit=async(e)=>{
         e.preventDefault();
-        if( adminData.email==="admin@skillloop.com" && adminData.password==="admin"){
+        try{
+        //if( adminData.email==="admin@skillloop.com" && adminData.password==="admin"){
+            const response=await API.post("/api/users/login",adminData)
+            if(response.data.success===true){
+                if(response.data.user.role!=="admin"){
+                    alert("Acess denied")
+                    return;
+                }
+        localStorage.setItem("token", response.data.token);
             console.log("Admin login success")
             navigate("/admin/admindashboard")
-        }else{
-            console.log("Invalid credentials")
         }
     }
+        catch(error){
+            console.log(error.response?.data || error.message)
+        }}
+    
     return (   <div className="min-h-screen flex justify-center items-center">
       <div className="w-96 p-8 border rounded-lg">
 

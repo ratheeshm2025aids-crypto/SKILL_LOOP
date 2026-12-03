@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import {Link, useLocation, useNavigate } from 'react-router-dom';
+import {Link, useNavigate } from 'react-router-dom';
 import API from '../components/api';
 
 
 function Login() {
-      const location=useLocation();
+      
       const [logindata,setlogindata]=useState({
         email:"",
         password:""
@@ -21,6 +21,7 @@ function Login() {
        try{
         const response= await API.post("/api/users/login",logindata)
         if(response.data.success===true){
+           localStorage.setItem("token",response.data.token)
           alert("Login success")
            // navigate("/dashboard",{state:response.data.user})
            const user=response.data.user;
