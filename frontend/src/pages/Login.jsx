@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {Link, useNavigate } from 'react-router-dom';
 import API from '../components/api';
-
+import {jwtDecode} from "jwt-decode"
 
 function Login() {
       
@@ -19,18 +19,22 @@ function Login() {
       const handleSubmit=async(e)=>{ 
       e.preventDefault();
        try{
-        const response= await API.post("/api/users/login",logindata)
+        const response= await API.post("/api/auth/login",logindata)
         if(response.data.success===true){
            localStorage.setItem("token",response.data.token)
+           const decode=jwtDecode(response.data.token)
+           console.log(decode)
           alert("Login success")
            // navigate("/dashboard",{state:response.data.user})
            const user=response.data.user;
-           if(user.role==="Teacher"){
+           if(decode.role==="Teacher"){
         navigate("/teacher/teacherDashboard",{state:user})
-       }else if(user.role==="Learner"){
+       }else if(decode.role==="Learner"){
         navigate("/learner/learnerDashboard",{state:user})
-       }else if(user.role==="Both"){
+       }else if(decode.role==="Both"){
         navigate("/teacher/teacherDashboard",{state:user})
+       }else{
+        alert("Invalid user role")
        }
           
         }
