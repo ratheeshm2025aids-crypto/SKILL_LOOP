@@ -11,7 +11,7 @@ const registerUser=async(req,res)=>{
         if(existinguser){
             return res.status(409).json({
                 success:false,
-                message:"Email already exists"
+                message:"Email already exists."
             })
         }
         const hashedpassword=await bcrypt.hash(password,14)

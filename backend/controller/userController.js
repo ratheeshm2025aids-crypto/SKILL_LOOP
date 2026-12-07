@@ -4,7 +4,7 @@ const getusersbyId=async(req,res)=>{
         const users=await User.find().select("-password")
         res.status(200).json({
             success:true,
-            message:"Data fetched",
+            message:"Data fetched.",
             data:users
         })
     }catch(error){
