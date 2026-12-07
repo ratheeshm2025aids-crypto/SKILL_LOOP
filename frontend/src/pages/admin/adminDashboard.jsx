@@ -13,7 +13,7 @@ function AdminDashboard() {
        useEffect(()=>{
         const getusers=async()=>{
         try{
-          const response=await API.get("/api/users/getusers")
+          const response=await API.get("/api/users/getusersbyId")
           if(response.data.success===true){
             setuserdata(response.data.data)
           }
