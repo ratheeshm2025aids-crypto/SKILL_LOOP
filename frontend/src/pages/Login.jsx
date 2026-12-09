@@ -28,11 +28,11 @@ function Login() {
            // navigate("/dashboard",{state:response.data.user})
            const user=response.data.user;
            if(decode.role==="Teacher"){
-        navigate("/teacher/teacherDashboard",{state:user})
+        navigate("/teacher/TeacherDashboard",{state:user})
        }else if(decode.role==="Learner"){
-        navigate("/learner/learnerDashboard",{state:user})
+        navigate("/learner/LearnerDashboard",{state:user})
        }else if(decode.role==="Both"){
-        navigate("/teacher/teacherDashboard",{state:user})
+        navigate("/teacher/TeacherDashboard",{state:user})
        }else{
         alert("Invalid user role")
        }
