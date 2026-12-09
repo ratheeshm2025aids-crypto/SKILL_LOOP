@@ -1,3 +1,5 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express=require("express")
 const cors=require("cors")
 const authRoutes=require("./routes/authRoutes")
@@ -10,7 +12,7 @@ dotenv.config()
 
 const app=express()
 
-const allowedOrigins=["http://localhost:5173"]
+const allowedOrigins=["http://localhost:5173","https://skill-loop-msnd.vercel.app"]
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
