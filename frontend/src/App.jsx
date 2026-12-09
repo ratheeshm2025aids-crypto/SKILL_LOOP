@@ -1,18 +1,37 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import AdminLayout from "./pages/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/adminDashboard";
-import ManageCredits from "./pages/admin/ManageCredits";
-import ManageReports from "./pages/admin/ManageReports";
-import ManageSessions from "./pages/admin/ManageSessions";
-import ManageSkills from "./pages/admin/ManageSkills";
-import ManageUsers from "./pages/admin/ManageUsers";
-import VerifySkills from "./pages/admin/VerifySkills";
-import AdminLogin from "./pages/admin/adminLogin";
+import AdminLayout from "./pages/admin/AdminLayout.jsx";
+import AdminDashboard from "./pages/admin/adminDashboard.jsx"
+import ManageCredits from "./pages/admin/ManageCredits.jsx";
+import ManageReports from "./pages/admin/ManageReports.jsx";
+import ManageSessions from "./pages/admin/ManageSessions.jsx";
+import ManageSkills from "./pages/admin/ManageSkills.jsx";
+import ManageUsers from "./pages/admin/ManageUsers.jsx";
+import VerifySkills from "./pages/admin/VerifySkills.jsx";
+import AdminLogin from "./pages/admin/adminLogin.jsx";
 import TeacherDashboard from "./pages/teacher/teacherDashboard";
 import LearnerDashboard from "./pages/learner/learnerDashboard";
 
+
+import CareerGoals from "./pages/common/CareerGoals.jsx";
+import CreditsWallet from "./pages/common/CreditsWallet.jsx";
+import MyProfile from "./pages/common/MyProfile.jsx";
+import MySessions from "./pages/common/MySessions.jsx";
+import MySkills from "./pages/common/MySkills.jsx";
+import SkillAssessment from "./pages/common/SkillAssessment.jsx";
+
+import FindTeachers from "./pages/learner/FindTeachers.jsx";
+import LearningProgress from "./pages/learner/LearningProgress.jsx";
+import LearningRequests from "./pages/learner/LearningRequests.jsx";
+import LearningRoadmap from "./pages/learner/LearningRoadmap.jsx";
+import SkillGapAnalysis from "./pages/learner/SkillGapAnalysis.jsx";
+
+
+import LearningMaterials from "./pages/teacher/LearningMaterials.jsx";
+import MyTeachingSkills from "./pages/teacher/MyTeachingSkills.jsx";
+import TeachingHistory from "./pages/teacher/TeachingHistory.jsx";
+import TeachingRequests from "./pages/teacher/TeachingRequests.jsx";
 
 function App() {
     return (
@@ -33,6 +52,26 @@ function App() {
             <Route path="adminLogin" element={<AdminLogin />} />
             <Route path="/teacher/teacherDashboard" element={<TeacherDashboard />} />
             <Route path="/learner/learnerDashboard" element={<LearnerDashboard/>} />
+
+            <Route path="/common/CareerGoals" element={<CareerGoals />} />
+            <Route path="/common/CreditsWallet" element={<CreditsWallet />} />
+            <Route path="/common/MyProfile" element={<MyProfile />} />
+            <Route path="/common/MySessions" element={<MySessions />} />
+            <Route path="/common/MySkills" element={<MySkills />} />
+            <Route path="/common/SkillAssessment" element={<SkillAssessment />} />
+
+
+            <Route path="/learner/FindTeachers" element={<FindTeachers />} />
+            <Route path="/learner/LearningProgress" element={<LearningProgress />} />
+            <Route path="/learner/LearningRequests" element={<LearningRequests />} />
+            <Route path="/learner/LearningRoadmap" element={<LearningRoadmap />} />
+            <Route path="/learner/SkillGapAnalysis" element={<SkillGapAnalysis />} />
+
+
+          <Route path="/teacher/LearningMaterials" element={<LearningMaterials />} />
+        <Route path="/teacher/MyTeachingSkills" element={<MyTeachingSkills />} />
+        <Route path="/teacher/TeachingHistory" element={<TeachingHistory />} />
+         <Route path="/teacher/TeachingRequests" element={<TeachingRequests />} />
 
             </Routes>
         </BrowserRouter>

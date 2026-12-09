@@ -13,7 +13,12 @@ function AdminDashboard() {
        useEffect(()=>{
         const getusers=async()=>{
         try{
-          const response=await API.get("/api/users/getusersbyId")
+          const token = localStorage.getItem("token");
+          const response=await API.get("/api/users/getusersbyId",{
+              headers: {
+                    Authorization: `Bearer ${token}`
+                }
+          })
           if(response.data.success===true){
             setuserdata(response.data.data)
           }
@@ -21,7 +26,7 @@ function AdminDashboard() {
             console.log(response.data.message)
           }
         }catch(error){
-          console.log(error.response.data)
+          console.log(error.response?.data || error.message) 
         }}
         getusers();
        },[])
