@@ -1,15 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import AdminLayout from "./pages/admin/AdminLayout.jsx";
-import AdminDashboard from "./pages/admin/adminDashboard.jsx"
-import ManageCredits from "./pages/admin/ManageCredits.jsx";
-import ManageReports from "./pages/admin/ManageReports.jsx";
-import ManageSessions from "./pages/admin/ManageSessions.jsx";
-import ManageSkills from "./pages/admin/ManageSkills.jsx";
-import ManageUsers from "./pages/admin/ManageUsers.jsx";
-import VerifySkills from "./pages/admin/VerifySkills.jsx";
+import AdminDashboard from "./pages/admin/adminDashboard.jsx";
+import AdminLayout from "./pages/admin/adminLayout.jsx";
 import AdminLogin from "./pages/admin/adminLogin.jsx";
+import ManageCredits from "./pages/admin/manageCredits.jsx";
+import ManageReports from "./pages/admin/manageReports.jsx";
+import ManageSessions from "./pages/admin/manageSessions.jsx";
+import ManageSkills from "./pages/admin/manageSkills.jsx";
+import ManageUsers from "./pages/admin/manageUsers.jsx";
+import VerifySkills from "./pages/admin/verifySkills.jsx";
 import TeacherDashboard from "./pages/teacher/teacherDashboard";
 import LearnerDashboard from "./pages/learner/learnerDashboard";
 
