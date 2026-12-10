@@ -23,6 +23,18 @@ const userSchema=new mongoose.Schema({
     profilePhotoKey: {
         type: String,
         default: null
-    }
+    },
+    department: {
+    type: String,
+    default: ""
+},
+yearOfStudy: {
+    type: Number,
+    default: null
+},
+aboutMe: {
+    type: String,
+    default: ""
+}
 })
 module.exports=mongoose.model("User",userSchema)

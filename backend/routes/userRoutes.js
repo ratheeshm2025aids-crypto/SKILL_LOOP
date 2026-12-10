@@ -1,10 +1,12 @@
 const express=require("express")
 const router=express.Router()
-const{getusersbyId, updateduserprofile,uploadProfilePhoto,getProfilePhoto}=require("../controller/userController")
+const{getusersbyId,getMyProfile, updateduserprofile,uploadProfilePhoto,getProfilePhoto}=require("../controller/userController")
 const authmiddleware=require("../middleware/authmiddleware")
 const rolemiddleware=require("../middleware/rolemiddleware")
 const authorizedrole=require("../middleware/rolemiddleware")
 const upload=require("../middleware/uploadmiddleware")
+
+
 
 router.get("/getusersbyId",
     authmiddleware,
@@ -28,5 +30,6 @@ router.get(
   authmiddleware,
   getProfilePhoto
 );
-
+router.get("/myprofile", authmiddleware, getMyProfile);
+router.patch("/updateduser", authmiddleware, updateduserprofile);
 module.exports=router

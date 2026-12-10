@@ -1,5 +1,5 @@
 import axios from "axios"
 const API= axios.create({
-    baseURL:"https://skill-loop-ayl9.vercel.app"
+    baseURL:" http://localhost:5000/api"
 })
 export default API

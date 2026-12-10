@@ -19,7 +19,7 @@ function Login() {
       const handleSubmit=async(e)=>{ 
       e.preventDefault();
        try{
-        const response= await API.post("/api/auth/login",logindata)
+        const response= await API.post("/auth/login",logindata)
         if(response.data.success===true){
            localStorage.setItem("token",response.data.token)
            const decode=jwtDecode(response.data.token)

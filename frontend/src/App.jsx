@@ -10,8 +10,8 @@ import ManageSessions from "./pages/admin/manageSessions.jsx";
 import ManageSkills from "./pages/admin/manageSkills.jsx";
 import ManageUsers from "./pages/admin/manageUsers.jsx";
 import VerifySkills from "./pages/admin/verifySkills.jsx";
-import TeacherDashboard from "./pages/teacher/TeacherDashboard";
-import LearnerDashboard from "./pages/learner/LearnerDashboard";
+
+
 
 
 import CareerGoals from "./pages/common/CareerGoals.jsx";
@@ -32,6 +32,8 @@ import LearningMaterials from "./pages/teacher/LearningMaterials.jsx";
 import MyTeachingSkills from "./pages/teacher/MyTeachingSkills.jsx";
 import TeachingHistory from "./pages/teacher/TeachingHistory.jsx";
 import TeachingRequests from "./pages/teacher/TeachingRequests.jsx";
+import TeacherDashboard from "./pages/teacher/teacherDashboard.jsx";
+import LearnerDashboard from "./pages/learner/learnerDashboard.jsx";
 
 function App() {
     return (
@@ -50,8 +52,8 @@ function App() {
             
             </Route>
             <Route path="adminLogin" element={<AdminLogin />} />
-            <Route path="/teacher/TeacherDashboard" element={<TeacherDashboard />} />
-            <Route path="/learner/LearnerDashboard" element={<LearnerDashboard/>} />
+            <Route path="/teacher/TeacherDashboard" element={<TeacherDashboard/>}/>
+            <Route path="/learner/LearnerDashboard" element={<LearnerDashboard/>}/>
 
             <Route path="/common/CareerGoals" element={<CareerGoals />} />
             <Route path="/common/CreditsWallet" element={<CreditsWallet />} />

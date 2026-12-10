@@ -4,7 +4,9 @@ const express=require("express")
 const cors=require("cors")
 const authRoutes=require("./routes/authRoutes")
 const userRoutes=require("./routes/userRoutes")
+const skillRoutes = require("./routes/skillRoutes");
 const errormiddleware=require("./middleware/errorhandlingmiddleware")
+const teachingRequestRoutes = require("./routes/teachingRequestRoutes");
 const limiter=require("./middleware/ratelimitmiddleware")
 const dotenv=require("dotenv")
 dotenv.config()
@@ -33,8 +35,8 @@ app.use(express.json());
 app.use(limiter)
 app.use("/api/auth",limiter,authRoutes)
 app.use("/api/users",limiter,userRoutes)
-
-
+app.use("/api/skills", skillRoutes);
+app.use("/api/teachingRequests", teachingRequestRoutes);
 
 const connectDB=require("./config/db")
 

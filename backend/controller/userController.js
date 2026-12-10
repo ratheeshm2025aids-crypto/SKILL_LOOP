@@ -23,43 +23,82 @@ const getusersbyId=async(req,res)=>{
         })
     }
 }
+const getMyProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).select("-password");
 
-const updateduserprofile=async(req,res,next)=>{
-    try{
-        const{name,email,age}=req.body
-        const update={}
-        if(name!==undefined) update.name=name 
-        if(email!==undefined) update.email=email
-        if(age!==undefined) update.age=age
-
-        if(Object.keys(update).length===0){
-            return res.status(400).json({
-                success:false,
-                message:"No valid fields provided for Update"
-            })
-        }
-        const updateduser=await User.findByIdAndUpdate(
-            req.user.id,
-            update,{
-                new:true,
-                runValidators:true
-            }
-        ).select("-password")
-        if(!updateduser){
+        if (!user) {
             return res.status(404).json({
-                success:false,
-                message:"No user id found"
-            })
+                success: false,
+                message: "User not found"
+            });
         }
+
         res.status(200).json({
-            success:true,
-            message:"Data updated",
-            data:updateduser
-        })
-}catch(error){
-    next(error)
-}
-}
+            success: true,
+            data: user
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+const updateduserprofile = async (req, res, next) => {
+    try {
+        const {
+            name,
+            email,
+            age,
+            department,
+            yearOfStudy,
+            aboutMe
+        } = req.body;
+
+        const update = {};
+
+        if (name !== undefined) update.name = name;
+        if (email !== undefined) update.email = email;
+        if (age !== undefined) update.age = age;
+        if (department !== undefined) update.department = department;
+        if (yearOfStudy !== undefined) update.yearOfStudy = yearOfStudy;
+        if (aboutMe !== undefined) update.aboutMe = aboutMe;
+
+        if (Object.keys(update).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No valid fields provided for Update"
+            });
+        }
+
+        const updateduser = await User.findByIdAndUpdate(
+            req.user.id,
+            update,
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
+
+        if (!updateduser) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            data: updateduser
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
 
 const uploadProfilePhoto=async(req,res,next)=>{
     try{
@@ -136,4 +175,10 @@ const getProfilePhoto=async(req,res)=>{
         })
     }
 }
-module.exports={getusersbyId,updateduserprofile,uploadProfilePhoto,getProfilePhoto}
+module.exports = {
+    getusersbyId,
+    getMyProfile,
+    updateduserprofile,
+    uploadProfilePhoto,
+    getProfilePhoto
+};
