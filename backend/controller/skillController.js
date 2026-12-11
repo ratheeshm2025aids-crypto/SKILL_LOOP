@@ -1,5 +1,6 @@
 const Skill = require("../models/skill");
 
+// 1. Add a new skill
 const addSkill = async (req, res) => {
     try {
         const { skillName, category, experienceLevel, description, teachingMode } = req.body;
@@ -28,6 +29,7 @@ const addSkill = async (req, res) => {
 };
 
 
+// 2. Get logged-in user's skills
 const getMySkills = async (req, res) => {
     try {
         const skills = await Skill.find({
@@ -48,6 +50,29 @@ const getMySkills = async (req, res) => {
 };
 
 
+// 3. Get all available skills for Find Teachers
+const getAllSkills = async (req, res) => {
+    try {
+        const skills = await Skill.find({
+            userId: { $ne: req.user.id }
+        })
+        .populate("userId", "name email");
+
+        res.status(200).json({
+            success: true,
+            data: skills
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+
+// 4. Delete a skill
 const deleteSkill = async (req, res) => {
     try {
         const skill = await Skill.findOneAndDelete({
@@ -75,8 +100,10 @@ const deleteSkill = async (req, res) => {
     }
 };
 
+
 module.exports = {
     addSkill,
     getMySkills,
+    getAllSkills,
     deleteSkill
 };

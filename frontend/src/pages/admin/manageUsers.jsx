@@ -10,7 +10,7 @@ function ManageUsers() {
       const getusers=async()=>{
       try{
         const token=localStorage.getItem("token")
-        const response=await API.get("/api/users/getusersbyId",{
+        const response=await API.get("/users/getusersbyId",{
     headers: {
         Authorization: `Bearer ${token}`
     }})

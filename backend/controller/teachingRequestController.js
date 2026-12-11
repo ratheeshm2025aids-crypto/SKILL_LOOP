@@ -1,18 +1,12 @@
 const TeachingRequest = require("../models/teachingRequest");
 const Skill = require("../models/skill");
 
-// 1. Learner sends a teaching request
+// Send a teaching request
 const sendTeachingRequest = async (req, res) => {
     try {
         const { skillId, message } = req.body;
 
-        if (!skillId) {
-            return res.status(400).json({
-                success: false,
-                message: "Skill ID is required"
-            });
-        }
-
+        // Find the selected skill
         const skill = await Skill.findById(skillId);
 
         if (!skill) {
@@ -22,29 +16,36 @@ const sendTeachingRequest = async (req, res) => {
             });
         }
 
-        // Prevent a teacher from requesting their own skill
-        if (skill.userId.toString() === req.user.id) {
+        // Prevent students from requesting their own skills
+        if (skill.userId.toString() === req.user.id.toString()) {
             return res.status(400).json({
                 success: false,
-                message: "You cannot request your own skill"
+                message: "You cannot send a request for your own skill"
             });
         }
 
         // Check for an existing pending request
         const existingRequest = await TeachingRequest.findOne({
             learnerId: req.user.id,
+            teacherId: skill.userId,
             skillId: skillId,
             status: "Pending"
         });
 
         if (existingRequest) {
-            return res.status(409).json({
+            return res.status(400).json({
                 success: false,
-                message: "You have already requested this skill"
+                message: "You have already sent a request for this skill"
             });
         }
 
-        const newRequest = await TeachingRequest.create({
+        // Debugging information
+        console.log("Learner ID:", req.user.id);
+        console.log("Teacher ID:", skill.userId);
+        console.log("Skill ID:", skillId);
+
+        // Create the request
+        const teachingRequest = await TeachingRequest.create({
             learnerId: req.user.id,
             teacherId: skill.userId,
             skillId: skillId,
@@ -54,10 +55,12 @@ const sendTeachingRequest = async (req, res) => {
         res.status(201).json({
             success: true,
             message: "Teaching request sent successfully",
-            data: newRequest
+            data: teachingRequest
         });
 
     } catch (error) {
+        console.log("SEND REQUEST ERROR:", error);
+
         res.status(500).json({
             success: false,
             message: error.message
@@ -66,14 +69,17 @@ const sendTeachingRequest = async (req, res) => {
 };
 
 
-// 2. Teacher views received requests
+// Get requests received by the logged-in teacher
 const getTeachingRequests = async (req, res) => {
     try {
         const requests = await TeachingRequest.find({
             teacherId: req.user.id
         })
-        .populate("learnerId", "name email")
-        .populate("skillId", "skillName category experienceLevel");
+            .populate("learnerId", "name email")
+            .populate("skillId", "skillName category experienceLevel");
+
+        console.log("Logged-in Teacher ID:", req.user.id);
+        console.log("Received Requests:", requests);
 
         res.status(200).json({
             success: true,
@@ -81,6 +87,8 @@ const getTeachingRequests = async (req, res) => {
         });
 
     } catch (error) {
+        console.log("GET TEACHING REQUESTS ERROR:", error);
+
         res.status(500).json({
             success: false,
             message: error.message
@@ -89,7 +97,32 @@ const getTeachingRequests = async (req, res) => {
 };
 
 
-// 3. Teacher accepts or rejects a request
+// Get requests sent by the logged-in learner
+const getMyLearningRequests = async (req, res) => {
+    try {
+        const requests = await TeachingRequest.find({
+            learnerId: req.user.id
+        })
+            .populate("teacherId", "name email")
+            .populate("skillId", "skillName category experienceLevel");
+
+        res.status(200).json({
+            success: true,
+            data: requests
+        });
+
+    } catch (error) {
+        console.log("GET LEARNING REQUESTS ERROR:", error);
+
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+
+// Accept or reject a teaching request
 const updateTeachingRequestStatus = async (req, res) => {
     try {
         const { status } = req.body;
@@ -97,7 +130,7 @@ const updateTeachingRequestStatus = async (req, res) => {
         if (!["Accepted", "Rejected"].includes(status)) {
             return res.status(400).json({
                 success: false,
-                message: "Status must be Accepted or Rejected"
+                message: "Invalid request status"
             });
         }
 
@@ -130,6 +163,8 @@ const updateTeachingRequestStatus = async (req, res) => {
         });
 
     } catch (error) {
+        console.log("UPDATE REQUEST ERROR:", error);
+
         res.status(500).json({
             success: false,
             message: error.message
@@ -141,5 +176,6 @@ const updateTeachingRequestStatus = async (req, res) => {
 module.exports = {
     sendTeachingRequest,
     getTeachingRequests,
+    getMyLearningRequests,
     updateTeachingRequestStatus
 };

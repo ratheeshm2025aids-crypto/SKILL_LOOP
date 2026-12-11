@@ -17,7 +17,7 @@ function AdminLogin() {
         e.preventDefault();
         try{
         //if( adminData.email==="admin@skillloop.com" && adminData.password==="admin"){
-            const response=await API.post("/api/auth/login",adminData)
+          const response = await API.post("/auth/adminLogin", adminData);
             if(response.data.success===true){
                 if(response.data.user.role!=="admin"){
                     alert("Acess denied")

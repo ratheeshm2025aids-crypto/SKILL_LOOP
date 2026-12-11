@@ -71,5 +71,45 @@ const loginUser=async(req,res)=>{
        next(error)
     }
 }
+const adminLogin = async (req, res) => {
+    try {
+        const { email, password } = req.body;
 
-module.exports={registerUser , loginUser}
+        const adminEmail = "admin@skillloop.com";
+        const adminPassword = "Admin@123";
+
+        if (email !== adminEmail || password !== adminPassword) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid admin credentials"
+            });
+        }
+
+        const token = jwt.sign(
+            {
+                id: "skillloop-admin",
+                role: "admin"
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Admin login successful",
+            token: token,
+            user: {
+                name: "SkillLoop Admin",
+                email: adminEmail,
+                role: "admin"
+            }
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+module.exports={registerUser , loginUser,adminLogin}

@@ -15,22 +15,43 @@ function LearnerDashboard() {
 
             <div className="grid md:grid-cols-3 gap-5">
 
-                <Link to="/learner/FindTeachers"
-                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg">
-                    <h3 className="text-xl font-semibold">Find Teachers</h3>
-                    <p className="text-gray-600 mt-2">Discover students who can teach you.</p>
+                {/* Find Teachers */}
+                <Link
+                    to="/learner/FindTeachers"
+                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg"
+                >
+                    <h3 className="text-xl font-semibold">
+                        Find Teachers
+                    </h3>
+                    <p className="text-gray-600 mt-2">
+                        Discover students who can teach you.
+                    </p>
                 </Link>
 
-                <Link to="/learner/LearningRequests"
-                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg">
-                    <h3 className="text-xl font-semibold">Learning Requests</h3>
-                    <p className="text-gray-600 mt-2">View your learning requests.</p>
+                {/* Learning Requests */}
+                <Link
+                    to="/learner/LearningRequests"
+                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg"
+                >
+                    <h3 className="text-xl font-semibold">
+                        My Learning Requests
+                    </h3>
+                    <p className="text-gray-600 mt-2">
+                        Track your sent requests and their status.
+                    </p>
                 </Link>
 
-                <Link to="/learner/LearningProgress"
-                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg">
-                    <h3 className="text-xl font-semibold">Learning Progress</h3>
-                    <p className="text-gray-600 mt-2">Track your learning progress.</p>
+                {/* Learning Progress */}
+                <Link
+                    to="/learner/LearningProgress"
+                    className="bg-white p-6 rounded-lg shadow hover:shadow-lg"
+                >
+                    <h3 className="text-xl font-semibold">
+                        Learning Progress
+                    </h3>
+                    <p className="text-gray-600 mt-2">
+                        Track your learning progress.
+                    </p>
                 </Link>
 
             </div>

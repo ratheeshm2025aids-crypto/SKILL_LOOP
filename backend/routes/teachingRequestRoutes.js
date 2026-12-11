@@ -4,6 +4,7 @@ const router = express.Router();
 const {
     sendTeachingRequest,
     getTeachingRequests,
+    getMyLearningRequests,
     updateTeachingRequestStatus
 } = require("../controller/teachingRequestController");
 
@@ -24,6 +25,14 @@ router.get(
     authmiddleware,
     authorizedrole("Teacher", "Both"),
     getTeachingRequests
+);
+
+// Learner views requests they have sent
+router.get(
+    "/myLearningRequests",
+    authmiddleware,
+    authorizedrole("Learner", "Both"),
+    getMyLearningRequests
 );
 
 // Teacher accepts or rejects a request
