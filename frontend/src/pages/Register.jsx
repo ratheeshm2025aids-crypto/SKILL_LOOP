@@ -70,7 +70,7 @@ function Register() {
          <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded mt-4">Register</button>
 
         <p className="text-center mt-4">
-         Already have an account?
+         Already have an account.?
         <span onClick={() => navigate("/")} className="text-blue-600 cursor-pointer ml-1">Login</span>
         </p>
 
