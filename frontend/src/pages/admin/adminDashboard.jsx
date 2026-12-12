@@ -33,7 +33,7 @@ function AdminDashboard() {
 
   return (
     <div>
-      <h1>Admin Dashboard</h1>
+      <h1>Admin Dashboard.</h1>
       <h3>Total Users:{userdata.length}</h3>
       <h3>Total Skills: 25</h3>
       <h3>Learning Sessions: 75</h3>
